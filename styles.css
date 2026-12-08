@@ -1553,12 +1553,81 @@ body.dark .encounter-stage {
   align-items: center;
 }
 
+.color-picker-box {
+  margin-bottom: 1.1rem;
+}
+
+.color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+
+.color-swatch {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.25s var(--spring), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.color-swatch:hover {
+  transform: translateY(-2px);
+}
+
+.color-swatch.active {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 2.5px rgba(255, 203, 5, 0.4), var(--shadow);
+}
+
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+
+.view-mode-pills {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.mode-pill {
+  position: relative;
+  overflow: hidden;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mode-pill.active {
+  background: linear-gradient(135deg, rgba(59, 76, 202, 0.92), rgba(79, 70, 229, 0.8));
+  color: #ffffff;
+}
+
 .fusion-visual {
   position: relative;
-  height: 185px;
+  height: 245px;
   border-radius: 22px;
   background:
-    radial-gradient(circle, rgba(255, 214, 10, 0.35), rgba(99, 102, 241, 0.2), transparent 72%),
+    radial-gradient(circle, rgba(255, 214, 10, 0.26), rgba(99, 102, 241, 0.16), transparent 72%),
     var(--glass-bg-soft);
   border: 1px solid var(--glass-border);
   display: grid;
@@ -1568,37 +1637,62 @@ body.dark .encounter-stage {
 
 .fusion-ring {
   position: absolute;
-  width: 158px;
-  height: 158px;
-  border-radius: 50%;
-  border: 2px dashed rgba(255, 255, 255, 0.65);
-  animation: potSwirl 14s linear infinite;
-}
-
-.fusion-sprites {
-  position: relative;
   width: 210px;
-  height: 150px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 210px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.55);
+  animation: potSwirl 18s linear infinite;
+  pointer-events: none;
 }
 
-.fusion-layer {
-  position: absolute;
-  width: 118px;
-  height: 118px;
+.fusion-svg-host {
+  position: relative;
+  z-index: 2;
+  width: 245px;
+  height: 228px;
+  display: grid;
+  place-items: center;
+  animation: pikaFloat 3.6s ease-in-out infinite;
+}
+
+.fusion-creature-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.24));
+}
+
+.fusion-pixel-img {
+  position: relative;
+  z-index: 2;
+  width: 190px;
+  height: 190px;
   object-fit: contain;
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.22));
-  animation: pikaFloat 3.4s ease-in-out infinite;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.26));
+  animation: pikaFloat 3.6s ease-in-out infinite;
 }
 
-.fusion-sprites.count-2 .layer-0 { transform: translateX(-34px) rotate(-6deg); z-index: 2; }
-.fusion-sprites.count-2 .layer-1 { transform: translateX(34px) rotate(6deg); z-index: 1; opacity: 0.94; }
+.vault-svg-thumb {
+  width: 118px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+}
 
-.fusion-sprites.count-3 .layer-0 { transform: translateY(-8px) scale(1.04); z-index: 3; }
-.fusion-sprites.count-3 .layer-1 { transform: translate(-48px, 12px) scale(0.88) rotate(-8deg); z-index: 2; opacity: 0.92; }
-.fusion-sprites.count-3 .layer-2 { transform: translate(48px, 12px) scale(0.88) rotate(8deg); z-index: 1; opacity: 0.92; }
+.power-box {
+  background: var(--glass-bg-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 0.75rem 0.95rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fusion-ability {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
 
 .fusion-name-input {
   width: 100%;

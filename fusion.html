@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pokémon Fusion — Mix 2 or 3 Pokémon!</title>
-  <meta name="description" content="Mix 2 or 3 existing Pokémon in Pokémon Fusion to create and discover a brand-new hybrid Pokémon!" />
+  <title>Pokémon Fusion — Body-Part & Color Lab</title>
+  <meta name="description" content="Fuse 2 or 3 Pokémon by combining specific body parts, custom colors, new types, and new powers—zero overlap!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -46,77 +46,86 @@
         <div class="section-head">
           <div>
             <a href="index.html" class="btn btn-ghost back-pill">← Back to Pokémon World</a>
-            <h1 class="kitchen-title">Welcome to <span class="highlight">Pokémon Fusion!</span></h1>
+            <h1 class="kitchen-title">Pokémon <span class="highlight">Body-Part Fusion Lab</span></h1>
             <p class="lead">
-              Pick <strong>2 or 3 Pokémon</strong>, drop them into the liquid-glass fusion chamber, and create a brand-new hybrid Pokémon with combined powers!
+              Choose <strong>2 or 3 Pokémon</strong> and assign each one a <strong>body part</strong> (Head, Body, Wings/Tail), pick a <strong>new color</strong>, and create a unified Pokémon with brand-new types &amp; powers!
             </p>
           </div>
           <div class="kitchen-quick-btns">
-            <button id="btn-random-2" type="button" class="btn btn-secondary">🎲 Random 2</button>
-            <button id="btn-random-3" type="button" class="btn btn-yellow">✨ Random 3</button>
+            <button id="btn-random-2" type="button" class="btn btn-secondary">🎲 Random 2-Mix</button>
+            <button id="btn-random-3" type="button" class="btn btn-yellow">✨ Random 3-Mix</button>
             <button id="btn-clear-slots" type="button" class="btn btn-ghost">Reset</button>
           </div>
         </div>
 
         <!-- Fusion Workspace -->
         <div class="kitchen-grid">
-          <!-- Left: 3 Slots + Fusion Chamber -->
+          <!-- Left: 3 Body-Part Slots + Color Picker + Fuse Button -->
           <div class="kitchen-station">
-            <div class="kitchen-slots" aria-label="Selected Pokémon for fusion">
+            <div class="kitchen-slots" aria-label="Body part slots">
               <button type="button" class="ingredient-slot active" data-slot="0" id="slot-0">
-                <span class="slot-badge">Pokémon 1</span>
+                <span class="slot-badge">1. Head &amp; Ears</span>
                 <div class="slot-body" id="slot-body-0">
                   <span class="slot-plus">+</span>
-                  <small>Tap to choose</small>
+                  <small>Pick Head</small>
                 </div>
               </button>
               <button type="button" class="ingredient-slot" data-slot="1" id="slot-1">
-                <span class="slot-badge">Pokémon 2</span>
+                <span class="slot-badge">2. Body &amp; Limbs</span>
                 <div class="slot-body" id="slot-body-1">
                   <span class="slot-plus">+</span>
-                  <small>Tap to choose</small>
+                  <small>Pick Body</small>
                 </div>
               </button>
               <button type="button" class="ingredient-slot" data-slot="2" id="slot-2">
-                <span class="slot-badge">Pokémon 3 (Optional)</span>
+                <span class="slot-badge">3. Wings / Tail (Opt.)</span>
                 <div class="slot-body" id="slot-body-2">
                   <span class="slot-plus">+</span>
-                  <small>Tap to add 3rd</small>
+                  <small>Pick Wings/Tail</small>
                 </div>
               </button>
+            </div>
+
+            <div class="color-picker-box">
+              <span class="slot-badge">🎨 Choose Fusion Color Theme</span>
+              <div id="color-swatches" class="color-swatches" aria-label="Fusion color palettes"></div>
             </div>
 
             <div class="fusion-pot" id="fusion-pot">
               <div class="pot-aura" id="pot-aura"></div>
               <div class="pot-bubbles" aria-hidden="true">
-                <span>🫧</span><span>⚡</span><span>✨</span><span>🔥</span>
+                <span>🧬</span><span>⚡</span><span>✨</span><span>🔥</span>
               </div>
               <div class="pot-stage" id="pot-stage">
-                <p id="pot-status" class="pot-status">Pick at least 2 Pokémon below to start fusing!</p>
+                <p id="pot-status" class="pot-status">Pick at least Head (1) and Body (2) below to fuse!</p>
               </div>
               <button id="btn-cook" type="button" class="btn btn-primary btn-lg" disabled>
-                ✨ Fuse &amp; Create New Pokémon!
+                ✨ Fuse Body Parts &amp; Create!
               </button>
             </div>
           </div>
 
-          <!-- Right: Newly Created Hybrid Result -->
+          <!-- Right: Newly Created Unified Hybrid Pokémon -->
           <div class="creation-panel" id="creation-panel">
             <div id="creation-empty" class="creation-empty">
-              <div class="creation-orb-placeholder">🔮</div>
-              <h3>Your New Pokémon Appears Here</h3>
-              <p>Select 2 or 3 Pokémon on the left and press <strong>Fuse &amp; Create New Pokémon!</strong></p>
+              <div class="creation-orb-placeholder">🧬</div>
+              <h3>Your Brand-New Pokémon Appears Here</h3>
+              <p>Pick a <strong>Head</strong>, a <strong>Body</strong>, and optional <strong>Wings/Tail</strong>, then click <strong>Fuse Body Parts &amp; Create!</strong></p>
             </div>
 
             <div id="creation-result" class="creation-result hidden">
               <div class="creation-top">
-                <span class="rarity-tag legendary" id="fusion-tier">✨ 2-Pokémon Fusion</span>
-                <span class="modal-id" id="fusion-dna">#FUSION</span>
+                <span class="rarity-tag legendary" id="fusion-tier">✨ Body-Part Fusion</span>
+                <div class="view-mode-pills">
+                  <button type="button" id="mode-bodypart" class="mode-pill active">🧬 Body-Part Art</button>
+                  <button type="button" id="mode-sprite" class="mode-pill hidden">🎨 Pixel Fusion</button>
+                </div>
               </div>
 
               <div class="fusion-visual" id="fusion-visual">
                 <div class="fusion-ring"></div>
-                <div id="fusion-sprites" class="fusion-sprites"></div>
+                <div id="fusion-svg-host" class="fusion-svg-host"></div>
+                <img id="fusion-pixel-img" class="fusion-pixel-img hidden" alt="Infinite Fusion Sprite" />
               </div>
 
               <div class="fusion-name-row">
@@ -124,14 +133,19 @@
               </div>
               <p class="fusion-parents" id="fusion-parents"></p>
               <div class="type-row" id="fusion-types"></div>
-              <p class="fusion-move" id="fusion-move"></p>
-              <p class="fusion-story" id="fusion-story"></p>
+
+              <div class="power-box">
+                <p class="fusion-move" id="fusion-move"></p>
+                <p class="fusion-ability" id="fusion-ability"></p>
+                <p class="fusion-story" id="fusion-story"></p>
+              </div>
 
               <div class="modal-stats" id="fusion-stats"></div>
 
               <div class="creation-actions">
+                <button id="btn-download-png" type="button" class="btn btn-ghost">📥 Download PNG</button>
                 <button id="btn-save-creation" type="button" class="btn btn-yellow">💾 Save Fusion</button>
-                <button id="btn-add-fusion-team" type="button" class="btn btn-secondary">➕ Send to My Team</button>
+                <button id="btn-add-fusion-team" type="button" class="btn btn-secondary">➕ Add to Team</button>
               </div>
             </div>
           </div>
@@ -144,17 +158,17 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">🧬 Choose Pokémon</span>
-            <h2>Pick Pokémon to Fuse</h2>
+            <span class="section-kicker">🧬 Step 1–3</span>
+            <h2>Pick Pokémon for Each Body Part</h2>
           </div>
-          <p class="section-sub" id="active-slot-label">Currently filling: <strong>Pokémon 1</strong></p>
+          <p class="section-sub" id="active-slot-label">Currently filling: <strong>1. Head &amp; Ears</strong></p>
         </div>
 
         <form id="fusion-search-form" class="search-box" style="margin-bottom: 1.1rem;">
           <input
             id="fusion-search-input"
             type="search"
-            placeholder="Search ANY Pokémon to fuse (e.g. mew, rayquaza, snorlax, 150)..."
+            placeholder="Search ANY Pokémon #1–1025 (e.g. mew, blastoise, raichu, 94)..."
             aria-label="Search any Pokémon to fuse"
           />
           <button type="submit" class="btn btn-primary">Find Pokémon</button>
