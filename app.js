@@ -310,9 +310,10 @@ function initPokedex() {
       return;
     }
 
-    list.forEach((p) => {
+    list.forEach((p, idx) => {
       const card = document.createElement("article");
       card.className = "poke-card";
+      card.style.animationDelay = `${Math.min(idx * 45, 360)}ms`;
       card.innerHTML = `
         <span class="poke-num">${formatId(p.id)}</span>
         <img src="${ARTWORK_URL(p.id)}" alt="${p.name}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
@@ -554,6 +555,45 @@ function initTypeHelper() {
   showType("electric");
 }
 
+/* ---------------- Liquid Glass Ripples & Scroll Reveal ---------------- */
+function initGlassEffects() {
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest(".btn, .ball-btn, .filter-chip, .helper-type-btn, .bag-pill");
+    if (!target || target.disabled) return;
+
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement("span");
+    ripple.className = "btn-ripple";
+    ripple.style.width = `${size}px`;
+    ripple.style.height = `${size}px`;
+    ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+    target.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 620);
+  });
+
+  const sections = document.querySelectorAll(".section");
+  if (!("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  sections.forEach((sec) => {
+    sec.classList.add("reveal");
+    observer.observe(sec);
+  });
+}
+
 /* ---------------- Boot ---------------- */
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
@@ -563,5 +603,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initModal();
   initTeamBuilder();
   initTypeHelper();
+  initGlassEffects();
   updateTrainerStats();
 });
