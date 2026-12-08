@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Fusion — Mix 2 or 3 Pokémon!</title>
+  <meta name="description" content="Mix 2 or 3 existing Pokémon in Pokémon Fusion to create and discover a brand-new hybrid Pokémon!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="liquid-bg" aria-hidden="true">
+    <span class="liquid-orb orb-1"></span>
+    <span class="liquid-orb orb-2"></span>
+    <span class="liquid-orb orb-3"></span>
+    <span class="liquid-orb orb-4"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="pokeball-icon" aria-hidden="true"></span>
+        <span>Pokémon <strong>World</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#wild-catch">Catch Wild</a>
+        <a href="index.html#pokedex">Pokédex</a>
+        <a href="index.html#team-builder">My Team</a>
+        <a href="index.html#type-helper">Type Guide</a>
+        <a href="fusion.html" class="nav-fusion active">✨ Fusion</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle night mode">
+          <span id="theme-icon">🌙</span>
+          <span class="hide-sm">Night Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section kitchen-hero">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <a href="index.html" class="btn btn-ghost back-pill">← Back to Pokémon World</a>
+            <h1 class="kitchen-title">Welcome to <span class="highlight">Pokémon Fusion!</span></h1>
+            <p class="lead">
+              Pick <strong>2 or 3 Pokémon</strong>, drop them into the liquid-glass fusion chamber, and create a brand-new hybrid Pokémon with combined powers!
+            </p>
+          </div>
+          <div class="kitchen-quick-btns">
+            <button id="btn-random-2" type="button" class="btn btn-secondary">🎲 Random 2</button>
+            <button id="btn-random-3" type="button" class="btn btn-yellow">✨ Random 3</button>
+            <button id="btn-clear-slots" type="button" class="btn btn-ghost">Reset</button>
+          </div>
+        </div>
+
+        <!-- Fusion Workspace -->
+        <div class="kitchen-grid">
+          <!-- Left: 3 Slots + Fusion Chamber -->
+          <div class="kitchen-station">
+            <div class="kitchen-slots" aria-label="Selected Pokémon for fusion">
+              <button type="button" class="ingredient-slot active" data-slot="0" id="slot-0">
+                <span class="slot-badge">Pokémon 1</span>
+                <div class="slot-body" id="slot-body-0">
+                  <span class="slot-plus">+</span>
+                  <small>Tap to choose</small>
+                </div>
+              </button>
+              <button type="button" class="ingredient-slot" data-slot="1" id="slot-1">
+                <span class="slot-badge">Pokémon 2</span>
+                <div class="slot-body" id="slot-body-1">
+                  <span class="slot-plus">+</span>
+                  <small>Tap to choose</small>
+                </div>
+              </button>
+              <button type="button" class="ingredient-slot" data-slot="2" id="slot-2">
+                <span class="slot-badge">Pokémon 3 (Optional)</span>
+                <div class="slot-body" id="slot-body-2">
+                  <span class="slot-plus">+</span>
+                  <small>Tap to add 3rd</small>
+                </div>
+              </button>
+            </div>
+
+            <div class="fusion-pot" id="fusion-pot">
+              <div class="pot-aura" id="pot-aura"></div>
+              <div class="pot-bubbles" aria-hidden="true">
+                <span>🫧</span><span>⚡</span><span>✨</span><span>🔥</span>
+              </div>
+              <div class="pot-stage" id="pot-stage">
+                <p id="pot-status" class="pot-status">Pick at least 2 Pokémon below to start fusing!</p>
+              </div>
+              <button id="btn-cook" type="button" class="btn btn-primary btn-lg" disabled>
+                ✨ Fuse &amp; Create New Pokémon!
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Newly Created Hybrid Result -->
+          <div class="creation-panel" id="creation-panel">
+            <div id="creation-empty" class="creation-empty">
+              <div class="creation-orb-placeholder">🔮</div>
+              <h3>Your New Pokémon Appears Here</h3>
+              <p>Select 2 or 3 Pokémon on the left and press <strong>Fuse &amp; Create New Pokémon!</strong></p>
+            </div>
+
+            <div id="creation-result" class="creation-result hidden">
+              <div class="creation-top">
+                <span class="rarity-tag legendary" id="fusion-tier">✨ 2-Pokémon Fusion</span>
+                <span class="modal-id" id="fusion-dna">#FUSION</span>
+              </div>
+
+              <div class="fusion-visual" id="fusion-visual">
+                <div class="fusion-ring"></div>
+                <div id="fusion-sprites" class="fusion-sprites"></div>
+              </div>
+
+              <div class="fusion-name-row">
+                <input id="fusion-name-input" type="text" class="fusion-name-input" aria-label="Custom hybrid Pokémon name" />
+              </div>
+              <p class="fusion-parents" id="fusion-parents"></p>
+              <div class="type-row" id="fusion-types"></div>
+              <p class="fusion-move" id="fusion-move"></p>
+              <p class="fusion-story" id="fusion-story"></p>
+
+              <div class="modal-stats" id="fusion-stats"></div>
+
+              <div class="creation-actions">
+                <button id="btn-save-creation" type="button" class="btn btn-yellow">💾 Save Fusion</button>
+                <button id="btn-add-fusion-team" type="button" class="btn btn-secondary">➕ Send to My Team</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pokémon Picker -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">🧬 Choose Pokémon</span>
+            <h2>Pick Pokémon to Fuse</h2>
+          </div>
+          <p class="section-sub" id="active-slot-label">Currently filling: <strong>Pokémon 1</strong></p>
+        </div>
+
+        <form id="fusion-search-form" class="search-box" style="margin-bottom: 1.1rem;">
+          <input
+            id="fusion-search-input"
+            type="search"
+            placeholder="Search ANY Pokémon to fuse (e.g. mew, rayquaza, snorlax, 150)..."
+            aria-label="Search any Pokémon to fuse"
+          />
+          <button type="submit" class="btn btn-primary">Find Pokémon</button>
+        </form>
+
+        <p id="fusion-picker-status" class="pokedex-status" role="status"></p>
+        <div id="fusion-picker-grid" class="pokedex-grid"></div>
+      </div>
+    </section>
+
+    <!-- Saved Fusions -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">✨ Fusion Vault</span>
+            <h2>My Fusion Creations (<span id="cookbook-count">0</span>)</h2>
+          </div>
+          <button id="btn-clear-cookbook" type="button" class="btn btn-ghost">Clear Vault</button>
+        </div>
+        <div id="cookbook-grid" class="cookbook-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>✨ <strong>Pokémon Fusion</strong> · Part of <strong>Pokémon World</strong></p>
+      <p class="footer-note">Unofficial fan site. Pokémon names and artwork belong to Nintendo / Creatures Inc. / GAME FREAK inc.</p>
+    </div>
+  </footer>
+
+  <script src="fusion.js"></script>
+</body>
+</html>
