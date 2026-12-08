@@ -1,11 +1,23 @@
+let xbr4xFn = null;
+import("https://cdn.jsdelivr.net/npm/xbr-js/+esm")
+  .then((mod) => {
+    xbr4xFn = mod.xbr4x || null;
+  })
+  .catch(() => {
+    xbr4xFn = null;
+  });
+
 const HOME_3D_URL = (id) =>
   `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/home/${id}.png`;
 
 const ARTWORK_URL = (id) =>
   `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork/${id}.png`;
 
-const IF_SPRITE_URL = (headId, bodyId) =>
-  `https://ifd-spaces.sfo2.cdn.digitaloceanspaces.com/custom/${headId}.${bodyId}.png`;
+const IF_CUSTOM_RAW = (headIfId, bodyIfId) =>
+  `https://ifd-spaces.sfo2.cdn.digitaloceanspaces.com/custom/${headIfId}.${bodyIfId}.png`;
+
+const IF_CUSTOM_CORS = (headIfId, bodyIfId) =>
+  `https://wsrv.nl/?url=ifd-spaces.sfo2.cdn.digitaloceanspaces.com/custom/${headIfId}.${bodyIfId}.png`;
 
 const FALLBACK_IMG =
   "data:image/svg+xml;utf8," +
@@ -13,34 +25,35 @@ const FALLBACK_IMG =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#1b2432" stroke-width="6"/><path d="M8 60 A52 52 0 0 1 112 60 Z" fill="#e3350d" stroke="#1b2432" stroke-width="6"/><line x1="8" y1="60" x2="112" y2="60" stroke="#1b2432" stroke-width="6"/><circle cx="60" cy="60" r="14" fill="#fff" stroke="#1b2432" stroke-width="6"/></svg>`
   );
 
+// `ifId` maps National Dex IDs to Pokémon Infinite Fusion internal dex IDs where Gen 3+ differs
 const STARTER_POKEMON = [
-  { id: 25, name: "pikachu", types: ["electric"], stats: { hp: 35, atk: 55, def: 40, spd: 90 } },
-  { id: 6, name: "charizard", types: ["fire", "flying"], stats: { hp: 78, atk: 84, def: 78, spd: 100 } },
-  { id: 1, name: "bulbasaur", types: ["grass", "poison"], stats: { hp: 45, atk: 49, def: 49, spd: 45 } },
-  { id: 7, name: "squirtle", types: ["water"], stats: { hp: 44, atk: 48, def: 65, spd: 43 } },
-  { id: 133, name: "eevee", types: ["normal"], stats: { hp: 55, atk: 55, def: 50, spd: 55 } },
-  { id: 94, name: "gengar", types: ["ghost", "poison"], stats: { hp: 60, atk: 65, def: 60, spd: 110 } },
-  { id: 448, name: "lucario", types: ["fighting", "steel"], stats: { hp: 70, atk: 110, def: 70, spd: 90 } },
-  { id: 143, name: "snorlax", types: ["normal"], stats: { hp: 160, atk: 110, def: 65, spd: 30 } },
-  { id: 150, name: "mewtwo", types: ["psychic"], stats: { hp: 106, atk: 110, def: 90, spd: 130 } },
-  { id: 282, name: "gardevoir", types: ["psychic", "fairy"], stats: { hp: 68, atk: 65, def: 65, spd: 80 } },
-  { id: 130, name: "gyarados", types: ["water", "flying"], stats: { hp: 95, atk: 125, def: 79, spd: 81 } },
-  { id: 149, name: "dragonite", types: ["dragon", "flying"], stats: { hp: 91, atk: 134, def: 95, spd: 80 } },
-  { id: 384, name: "rayquaza", types: ["dragon", "flying"], stats: { hp: 105, atk: 150, def: 90, spd: 95 } },
-  { id: 658, name: "greninja", types: ["water", "dark"], stats: { hp: 72, atk: 95, def: 67, spd: 122 } },
-  { id: 700, name: "sylveon", types: ["fairy"], stats: { hp: 95, atk: 65, def: 65, spd: 60 } },
-  { id: 197, name: "umbreon", types: ["dark"], stats: { hp: 95, atk: 65, def: 110, spd: 65 } },
+  { id: 25, ifId: 25, name: "pikachu", types: ["electric"], stats: { hp: 35, atk: 55, def: 40, spd: 90 } },
+  { id: 6, ifId: 6, name: "charizard", types: ["fire", "flying"], stats: { hp: 78, atk: 84, def: 78, spd: 100 } },
+  { id: 1, ifId: 1, name: "bulbasaur", types: ["grass", "poison"], stats: { hp: 45, atk: 49, def: 49, spd: 45 } },
+  { id: 7, ifId: 7, name: "squirtle", types: ["water"], stats: { hp: 44, atk: 48, def: 65, spd: 43 } },
+  { id: 133, ifId: 133, name: "eevee", types: ["normal"], stats: { hp: 55, atk: 55, def: 50, spd: 55 } },
+  { id: 94, ifId: 94, name: "gengar", types: ["ghost", "poison"], stats: { hp: 60, atk: 65, def: 60, spd: 110 } },
+  { id: 448, ifId: 296, name: "lucario", types: ["fighting", "steel"], stats: { hp: 70, atk: 110, def: 70, spd: 90 } },
+  { id: 143, ifId: 143, name: "snorlax", types: ["normal"], stats: { hp: 160, atk: 110, def: 65, spd: 30 } },
+  { id: 150, ifId: 150, name: "mewtwo", types: ["psychic"], stats: { hp: 106, atk: 110, def: 90, spd: 130 } },
+  { id: 282, ifId: 287, name: "gardevoir", types: ["psychic", "fairy"], stats: { hp: 68, atk: 65, def: 65, spd: 80 } },
+  { id: 130, ifId: 130, name: "gyarados", types: ["water", "flying"], stats: { hp: 95, atk: 125, def: 79, spd: 81 } },
+  { id: 149, ifId: 149, name: "dragonite", types: ["dragon", "flying"], stats: { hp: 91, atk: 134, def: 95, spd: 80 } },
+  { id: 384, ifId: 342, name: "rayquaza", types: ["dragon", "flying"], stats: { hp: 105, atk: 150, def: 90, spd: 95 } },
+  { id: 658, ifId: 487, name: "greninja", types: ["water", "dark"], stats: { hp: 72, atk: 95, def: 67, spd: 122 } },
+  { id: 700, ifId: 339, name: "sylveon", types: ["fairy"], stats: { hp: 95, atk: 65, def: 65, spd: 60 } },
+  { id: 197, ifId: 197, name: "umbreon", types: ["dark"], stats: { hp: 95, atk: 65, def: 110, spd: 65 } },
 ];
 
 const FUSION_PALETTES = [
-  { id: "auto", label: "Auto Mix", targetHue: 45, satBoost: 1.05, glow: "#fde047", accent: "#ef4444", hueDeg: 0, bonusType: null },
-  { id: "gold", label: "⚡ Electric Gold", targetHue: 48, satBoost: 1.25, glow: "#fde047", accent: "#f59e0b", hueDeg: 35, bonusType: "electric" },
-  { id: "crimson", label: "🔥 Inferno Red", targetHue: 6, satBoost: 1.22, glow: "#fb923c", accent: "#ef4444", hueDeg: -25, bonusType: "fire" },
-  { id: "violet", label: "👻 Shadow Violet", targetHue: 272, satBoost: 1.15, glow: "#c084fc", accent: "#8b5cf6", hueDeg: 255, bonusType: "ghost" },
-  { id: "aqua", label: "💧 Cyber Aqua", targetHue: 196, satBoost: 1.2, glow: "#67e8f9", accent: "#0ea5e9", hueDeg: 185, bonusType: "water" },
-  { id: "emerald", label: "🌿 Emerald Venom", targetHue: 145, satBoost: 1.18, glow: "#6ee7b7", accent: "#10b981", hueDeg: 125, bonusType: "grass" },
-  { id: "cosmic", label: "🔮 Cosmic Rose", targetHue: 324, satBoost: 1.18, glow: "#f472b6", accent: "#ec4899", hueDeg: 305, bonusType: "psychic" },
-  { id: "obsidian", label: "🌙 Obsidian Dark", targetHue: 222, satBoost: 0.45, glow: "#38bdf8", accent: "#475569", hueDeg: 210, bonusType: "dark" },
+  { id: "auto", label: "Auto (Natural + 3rd Power)", targetHue: null, satBoost: 1.08, glow: "#fde047", accent: "#38bdf8", bonusType: null },
+  { id: "gold", label: "⚡ Electric Gold", targetHue: 48, satBoost: 1.24, glow: "#fde047", accent: "#f59e0b", bonusType: "electric" },
+  { id: "crimson", label: "🔥 Inferno Red", targetHue: 6, satBoost: 1.22, glow: "#fb923c", accent: "#ef4444", bonusType: "fire" },
+  { id: "violet", label: "👻 Shadow Violet", targetHue: 272, satBoost: 1.16, glow: "#c084fc", accent: "#8b5cf6", bonusType: "ghost" },
+  { id: "aqua", label: "💧 Cyber Aqua", targetHue: 196, satBoost: 1.2, glow: "#67e8f9", accent: "#0ea5e9", bonusType: "water" },
+  { id: "emerald", label: "🌿 Emerald Venom", targetHue: 145, satBoost: 1.18, glow: "#6ee7b7", accent: "#10b981", bonusType: "grass" },
+  { id: "cosmic", label: "🔮 Cosmic Rose", targetHue: 324, satBoost: 1.18, glow: "#f472b6", accent: "#ec4899", bonusType: "psychic" },
+  { id: "obsidian", label: "🌙 Obsidian Dark", targetHue: 222, satBoost: 0.45, glow: "#38bdf8", accent: "#475569", bonusType: "dark" },
 ];
 
 const TYPE_PALETTE_MAP = {
@@ -78,7 +91,7 @@ const ABILITY_EFFECTS = {
 const STORAGE_KEYS = {
   theme: "pw_theme_v1",
   team: "pw_dream_team_v1",
-  vault: "pw_fusion_vault_v3",
+  vault: "pw_fusion_vault_v4",
 };
 
 const state = {
@@ -87,8 +100,8 @@ const state = {
   selectedColor: "auto",
   isFusing: false,
   currentFusion: null,
-  viewMode: "svg",
-  pixelSpriteUrl: null,
+  viewMode: "hd",
+  rawPixelUrl: null,
   vault: loadJSON(STORAGE_KEYS.vault, []),
 };
 
@@ -154,7 +167,7 @@ function initGlassEffects() {
   });
 }
 
-/* ---------------- Color Math (RGB <-> HSL) ---------------- */
+/* ---------------- Color Math ---------------- */
 function rgbToHsl(r, g, b) {
   r /= 255; g /= 255; b /= 255;
   const max = Math.max(r, g, b), min = Math.min(r, g, b);
@@ -197,210 +210,298 @@ function resolvePalette(colorId, parents) {
   if (colorId !== "auto") {
     return FUSION_PALETTES.find((c) => c.id === colorId) || FUSION_PALETTES[1];
   }
-  const source = parents[2] || parents[1] || parents[0];
-  const mappedId = TYPE_PALETTE_MAP[source.types[0]] || "gold";
-  const base = FUSION_PALETTES.find((c) => c.id === mappedId) || FUSION_PALETTES[1];
-  return { ...base, id: "auto", label: `Auto (${capitalize(source.name)} Theme)`, bonusType: null };
+  // If 3rd Pokémon is chosen in Auto mode, blend its type color subtly!
+  if (parents[2]) {
+    const mappedId = TYPE_PALETTE_MAP[parents[2].types[0]] || "gold";
+    const thirdPal = FUSION_PALETTES.find((c) => c.id === mappedId) || FUSION_PALETTES[1];
+    return {
+      ...thirdPal,
+      id: "auto-3rd",
+      label: `Auto (${capitalize(parents[2].name)} Aura)`,
+      bonusType: null,
+    };
+  }
+  const primaryPalId = TYPE_PALETTE_MAP[parents[0].types[0]] || "gold";
+  const p = FUSION_PALETTES.find((c) => c.id === primaryPalId) || FUSION_PALETTES[0];
+  return { ...FUSION_PALETTES[0], glow: p.glow, accent: p.accent };
 }
 
-/* ---------------- Load Real 3D Pokémon HOME Renders (CORS=*) ---------------- */
-function loadPokemonCorsImage(id) {
-  if (imageCache.has(id)) return Promise.resolve(imageCache.get(id));
-
-  const tryUrl = (url) =>
-    new Promise((resolve, reject) => {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = url;
-    });
-
-  return tryUrl(HOME_3D_URL(id))
-    .catch(() => tryUrl(ARTWORK_URL(id)))
-    .then((img) => {
-      imageCache.set(id, img);
-      return img;
-    });
+/* ---------------- Image Loaders (CORS=*) ---------------- */
+function loadCorsImage(url) {
+  if (imageCache.has(url)) return Promise.resolve(imageCache.get(url));
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      imageCache.set(url, img);
+      resolve(img);
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
 }
 
-function getOpaqueBounds(img) {
-  const size = 256;
+async function loadBestPixelFusionSprite(head, body) {
+  const hId = head.ifId || head.id;
+  const bId = body.ifId || body.id;
+  try {
+    const img = await loadCorsImage(IF_CUSTOM_CORS(hId, bId));
+    return { img, rawUrl: IF_CUSTOM_RAW(hId, bId), isSwapped: false };
+  } catch {
+    try {
+      const img = await loadCorsImage(IF_CUSTOM_CORS(bId, hId));
+      return { img, rawUrl: IF_CUSTOM_RAW(bId, hId), isSwapped: true };
+    } catch {
+      return null;
+    }
+  }
+}
+
+/* ---------------- HD Pixel-to-Realistic Enhancement Pipeline ---------------- */
+function downsampleToPixelGrid(img, gridSize = 96) {
   const c = document.createElement("canvas");
-  c.width = size;
-  c.height = size;
+  c.width = gridSize;
+  c.height = gridSize;
   const ctx = c.getContext("2d");
-  ctx.drawImage(img, 0, 0, size, size);
-  const { data } = ctx.getImageData(0, 0, size, size);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, 0, 0, gridSize, gridSize);
+  return ctx.getImageData(0, 0, gridSize, gridSize);
+}
 
-  let minX = size, minY = size, maxX = 0, maxY = 0;
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      if (data[(y * size + x) * 4 + 3] > 24) {
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-        if (y < minY) minY = y;
-        if (y > maxY) maxY = y;
+function runXbr4xUpscale(srcImageData) {
+  const { width, height, data } = srcImageData;
+  if (typeof xbr4xFn === "function") {
+    const u32 = new Uint32Array(data.buffer.slice(0));
+    const out32 = xbr4xFn(u32, width, height, { blendColors: true, scaleAlpha: true });
+    return new ImageData(new Uint8ClampedArray(out32.buffer), width * 4, height * 4);
+  }
+  // Fallback smooth upscale if CDN module failed to load
+  const c = document.createElement("canvas");
+  c.width = width;
+  c.height = height;
+  c.getContext("2d").putImageData(srcImageData, 0, 0);
+
+  const dst = document.createElement("canvas");
+  dst.width = width * 4;
+  dst.height = height * 4;
+  const dctx = dst.getContext("2d");
+  dctx.imageSmoothingEnabled = true;
+  dctx.imageSmoothingQuality = "high";
+  dctx.drawImage(c, 0, 0, dst.width, dst.height);
+  return dctx.getImageData(0, 0, dst.width, dst.height);
+}
+
+// Edge-preserving painterly bilateral smooth + 3D studio lighting + optional color transfer
+function applyRealisticEnhancement(imageData, palette) {
+  const w = imageData.width;
+  const h = imageData.height;
+  const src = imageData.data;
+  const out = new Uint8ClampedArray(src.length);
+
+  // Pass 1: Edge-preserving painterly smoothing (melts flat pixel bands into 3D-like gradients)
+  const colorSigmaSq = 2 * 44 * 44;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = (y * w + x) * 4;
+      const a0 = src[idx + 3];
+      if (a0 < 14) {
+        out[idx + 3] = 0;
+        continue;
       }
+
+      const r0 = src[idx], g0 = src[idx + 1], b0 = src[idx + 2];
+      const lum0 = 0.299 * r0 + 0.587 * g0 + 0.114 * b0;
+
+      // Preserve crisp dark ink outlines
+      if (lum0 < 42) {
+        out[idx] = r0;
+        out[idx + 1] = g0;
+        out[idx + 2] = b0;
+        out[idx + 3] = a0;
+        continue;
+      }
+
+      let sumR = 0, sumG = 0, sumB = 0, sumW = 0;
+      for (let dy = -2; dy <= 2; dy++) {
+        const ny = y + dy;
+        if (ny < 0 || ny >= h) continue;
+        for (let dx = -2; dx <= 2; dx++) {
+          const nx = x + dx;
+          if (nx < 0 || nx >= w) continue;
+          const nIdx = (ny * w + nx) * 4;
+          if (src[nIdx + 3] < 20) continue;
+
+          const dr = src[nIdx] - r0;
+          const dg = src[nIdx + 1] - g0;
+          const db = src[nIdx + 2] - b0;
+          const colorDistSq = dr * dr + dg * dg + db * db;
+          const spatialW = dx === 0 && dy === 0 ? 1.4 : 1.0 / (1 + dx * dx + dy * dy);
+          const weight = spatialW * Math.exp(-colorDistSq / colorSigmaSq);
+
+          sumR += src[nIdx] * weight;
+          sumG += src[nIdx + 1] * weight;
+          sumB += src[nIdx + 2] * weight;
+          sumW += weight;
+        }
+      }
+
+      out[idx] = Math.round(sumR / sumW);
+      out[idx + 1] = Math.round(sumG / sumW);
+      out[idx + 2] = Math.round(sumB / sumW);
+      out[idx + 3] = a0;
     }
   }
-  if (maxX <= minX || maxY <= minY) {
-    return { sx: 0, sy: 0, sw: img.width, sh: img.height };
-  }
-  const rx = img.width / size;
-  const ry = img.height / size;
-  return {
-    sx: Math.floor(minX * rx),
-    sy: Math.floor(minY * ry),
-    sw: Math.ceil((maxX - minX + 1) * rx),
-    sh: Math.ceil((maxY - minY + 1) * ry),
-  };
-}
 
-function createFeatheredCrop(img, sx, sy, sw, sh, dstW, dstH, maskType) {
-  const c = document.createElement("canvas");
-  c.width = dstW;
-  c.height = dstH;
-  const ctx = c.getContext("2d");
-  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dstW, dstH);
+  // Pass 2: 3D directional studio key-light / rim shading + unified color shift
+  const lit = new Uint8ClampedArray(out);
+  for (let y = 2; y < h - 2; y++) {
+    for (let x = 2; x < w - 2; x++) {
+      const idx = (y * w + x) * 4;
+      if (out[idx + 3] < 24) continue;
 
-  ctx.globalCompositeOperation = "destination-in";
-  if (maskType === "head") {
-    const grad = ctx.createRadialGradient(
-      dstW * 0.5, dstH * 0.44, dstW * 0.28,
-      dstW * 0.5, dstH * 0.48, dstW * 0.54
-    );
-    grad.addColorStop(0, "rgba(0,0,0,1)");
-    grad.addColorStop(0.76, "rgba(0,0,0,0.98)");
-    grad.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, dstW, dstH);
-  } else if (maskType === "body") {
-    const grad = ctx.createLinearGradient(0, 0, 0, dstH);
-    grad.addColorStop(0, "rgba(0,0,0,0)");
-    grad.addColorStop(0.16, "rgba(0,0,0,1)");
-    grad.addColorStop(1, "rgba(0,0,0,1)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, dstW, dstH);
-  } else if (maskType === "wing-left" || maskType === "wing-right") {
-    const grad = ctx.createLinearGradient(
-      maskType === "wing-left" ? dstW : 0, 0,
-      maskType === "wing-left" ? 0 : dstW, 0
-    );
-    grad.addColorStop(0, "rgba(0,0,0,0)");
-    grad.addColorStop(0.28, "rgba(0,0,0,0.95)");
-    grad.addColorStop(1, "rgba(0,0,0,1)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, dstW, dstH);
-  }
-  ctx.globalCompositeOperation = "source-over";
-  return c;
-}
+      let r = out[idx], g = out[idx + 1], b = out[idx + 2];
+      const [hue, sat, lum] = rgbToHsl(r, g, b);
 
-function recolorCreatureCanvas(creatureCanvas, palette) {
-  const ctx = creatureCanvas.getContext("2d");
-  const imgData = ctx.getImageData(0, 0, creatureCanvas.width, creatureCanvas.height);
-  const d = imgData.data;
+      // Estimate surface normal from alpha & luminance towards top-left (-1, -1)
+      const aTL = out[((y - 2) * w + (x - 2)) * 4 + 3];
+      const aBR = out[((y + 2) * w + (x + 2)) * 4 + 3];
+      const edgeRim = (aBR - aTL) / 255; // >0 on top-left lit edge, <0 on shadow edge
 
-  for (let i = 0; i < d.length; i += 4) {
-    const a = d[i + 3];
-    if (a < 12) continue;
+      // Subtle 3D shading boost (keep deep outlines untouched)
+      let adjLum = lum;
+      if (lum > 0.14 && lum < 0.92) {
+        adjLum = Math.min(0.95, Math.max(0.12, lum + edgeRim * 0.085));
+      }
 
-    const [h, s, l] = rgbToHsl(d[i], d[i + 1], d[i + 2]);
-    // Keep black outlines, deep shadows, and bright white eyes/glints realistic
-    if (l < 0.13 || (l > 0.87 && s < 0.24)) continue;
+      let adjHue = hue;
+      let adjSat = sat;
+      if (palette.targetHue !== null && lum >= 0.14 && !(lum > 0.87 && sat < 0.22)) {
+        if (sat >= 0.14) {
+          const diff = ((palette.targetHue - hue + 540) % 360) - 180;
+          const weight = palette.id === "auto-3rd" ? 0.45 : 0.82;
+          adjHue = hue + diff * weight;
+          adjSat = Math.min(0.95, Math.max(0.16, sat * palette.satBoost));
+        } else if (palette.id === "obsidian") {
+          adjHue = palette.targetHue;
+          adjSat = 0.25;
+        }
+      } else {
+        adjSat = Math.min(0.96, sat * (palette.satBoost || 1.06));
+      }
 
-    let newH = h;
-    let newS = s;
-
-    if (s >= 0.14) {
-      // Shift hue smoothly toward target fusion palette hue while keeping subtle natural color variation
-      const diff = ((palette.targetHue - h + 540) % 360) - 180;
-      newH = h + diff * 0.84;
-      newS = Math.min(0.95, Math.max(0.18, s * palette.satBoost));
-    } else if (palette.id === "obsidian") {
-      newH = palette.targetHue;
-      newS = 0.25;
+      const [nr, ng, nb] = hslToRgb(adjHue, adjSat, adjLum);
+      lit[idx] = nr;
+      lit[idx + 1] = ng;
+      lit[idx + 2] = nb;
     }
-
-    const [nr, ng, nb] = hslToRgb(newH, newS, l);
-    d[i] = nr;
-    d[i + 1] = ng;
-    d[i + 2] = nb;
   }
 
-  ctx.putImageData(imgData, 0, 0);
+  return new ImageData(lit, w, h);
 }
 
-async function renderRealistic3DFusion(fusion, targetCanvas) {
+// Fallback 3D HOME splicer if a rare search pair has no Infinite Fusion custom sprite
+async function renderHomeFallback(fusion, targetCanvas) {
   const ctx = targetCanvas.getContext("2d");
   const W = targetCanvas.width;
   const H = targetCanvas.height;
-  ctx.clearRect(0, 0, W, H);
-
   const parents = fusion.parents;
-  const pal = fusion.palette || FUSION_PALETTES[1];
+  const pal = fusion.palette;
 
-  const imgs = await Promise.all(parents.map((p) => loadPokemonCorsImage(p.id)));
-  const bounds = imgs.map((img) => getOpaqueBounds(img));
+  const tryHome = (id) => loadCorsImage(HOME_3D_URL(id)).catch(() => loadCorsImage(ARTWORK_URL(id)));
+  const imgs = await Promise.all(parents.map((p) => tryHome(p.id)));
 
-  // Offscreen creature assembly canvas
-  const creature = document.createElement("canvas");
-  creature.width = W;
-  creature.height = H;
-  const cctx = creature.getContext("2d");
-
-  // 1. Optional 3rd Pokémon Wings / Side Appendages (drawn cleanly behind shoulders)
-  if (imgs[2]) {
-    const b3 = bounds[2];
-    const wingW = Math.max(20, Math.floor(b3.sw * 0.36));
-    const wingH = Math.max(20, Math.floor(b3.sh * 0.72));
-    const leftWing = createFeatheredCrop(imgs[2], b3.sx, b3.sy, wingW, wingH, 130, 175, "wing-left");
-    const rightWing = createFeatheredCrop(imgs[2], b3.sx + b3.sw - wingW, b3.sy, wingW, wingH, 130, 175, "wing-right");
-    cctx.drawImage(leftWing, 62, 108);
-    cctx.drawImage(rightWing, W - 62 - 130, 108);
-  }
-
-  // 2. Pokémon 2 Body & Limbs (lower 66% of Pokémon 2)
-  const b2 = bounds[1];
-  const bodySy = b2.sy + Math.floor(b2.sh * 0.34);
-  const bodySh = Math.max(20, Math.floor(b2.sh * 0.66));
-  const bodyAspect = b2.sw / bodySh;
-  const drawBodyH = 225;
-  const drawBodyW = Math.min(270, Math.max(155, Math.round(drawBodyH * bodyAspect)));
-  const bodyCrop = createFeatheredCrop(imgs[1], b2.sx, bodySy, b2.sw, bodySh, drawBodyW, drawBodyH, "body");
-  cctx.drawImage(bodyCrop, Math.round((W - drawBodyW) / 2), 165);
-
-  // 3. Pokémon 1 Head & Face (upper 48% of Pokémon 1 seamlessly grafted onto neck)
-  const b1 = bounds[0];
-  const headSh = Math.max(20, Math.floor(b1.sh * 0.49));
-  const headAspect = b1.sw / headSh;
-  const drawHeadH = 152;
-  const drawHeadW = Math.min(235, Math.max(135, Math.round(drawHeadH * headAspect)));
-  const headCrop = createFeatheredCrop(imgs[0], b1.sx, b1.sy, b1.sw, headSh, drawHeadW, drawHeadH, "head");
-  cctx.drawImage(headCrop, Math.round((W - drawHeadW) / 2), 54);
-
-  // 4. Unified Realistic Pixel-Level Color Transfer across all fused 3D parts
-  recolorCreatureCanvas(creature, pal);
-
-  // 5. Render dramatic elemental aura, floor shadow, 3D creature, and sparkles onto stage canvas
-  const aura = ctx.createRadialGradient(W / 2, H * 0.48, 24, W / 2, H * 0.48, 200);
+  ctx.clearRect(0, 0, W, H);
+  const aura = ctx.createRadialGradient(W / 2, H * 0.48, 28, W / 2, H * 0.48, 215);
   aura.addColorStop(0, `${pal.glow}66`);
-  aura.addColorStop(0.55, `${pal.accent}28`);
+  aura.addColorStop(0.55, `${pal.accent}24`);
   aura.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = aura;
   ctx.fillRect(0, 0, W, H);
 
   ctx.fillStyle = "rgba(15, 23, 42, 0.34)";
   ctx.beginPath();
-  ctx.ellipse(W / 2, 396, 108, 18, 0, 0, Math.PI * 2);
+  ctx.ellipse(W / 2, H - 36, 118, 18, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.drawImage(creature, 0, 0);
+  const img = imgs[0];
+  ctx.drawImage(img, Math.round((W - 340) / 2), 46, 340, 340);
+  fusion.thumbDataUrl = targetCanvas.toDataURL("image/png");
+  return false;
+}
 
-  // Subtle floating energy sparks around the fused Pokémon
+async function renderEnhancedPixelFusion(fusion, targetCanvas) {
+  const ctx = targetCanvas.getContext("2d");
+  const W = targetCanvas.width;
+  const H = targetCanvas.height;
+  const parents = fusion.parents;
+  const pal = fusion.palette;
+
+  const spriteResult = await loadBestPixelFusionSprite(parents[0], parents[1]);
+  if (!spriteResult) {
+    state.rawPixelUrl = null;
+    document.getElementById("mode-sprite").classList.add("hidden");
+    return renderHomeFallback(fusion, targetCanvas);
+  }
+
+  state.rawPixelUrl = spriteResult.rawUrl;
+  const rawImgEl = document.getElementById("fusion-pixel-img");
+  rawImgEl.src = spriteResult.rawUrl;
+  document.getElementById("mode-sprite").classList.remove("hidden");
+
+  // 1. Extract crisp 96x96 pixel-art texels
+  const pixel96 = downsampleToPixelGrid(spriteResult.img, 96);
+  // 2. Upscale 4x with xBR edge-smoothing -> 384x384
+  const upscaled = runXbr4xUpscale(pixel96);
+  // 3. Apply Painterly Smooth + 3D Studio Lighting + Custom Color Transfer
+  const enhanced = applyRealisticEnhancement(upscaled, pal);
+
+  const spriteCanvas = document.createElement("canvas");
+  spriteCanvas.width = enhanced.width;
+  spriteCanvas.height = enhanced.height;
+  spriteCanvas.getContext("2d").putImageData(enhanced, 0, 0);
+
+  // 4. Composite onto dramatic liquid-glass studio stage
+  ctx.clearRect(0, 0, W, H);
+
+  const aura = ctx.createRadialGradient(W / 2, H * 0.48, 28, W / 2, H * 0.48, 215);
+  aura.addColorStop(0, `${pal.glow}75`);
+  aura.addColorStop(0.55, `${pal.accent}28`);
+  aura.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = aura;
+  ctx.fillRect(0, 0, W, H);
+
+  // Optional 3rd Pokémon elemental wing-silhouette aura behind the enhanced sprite
+  if (parents[2]) {
+    try {
+      const thirdImg = await loadCorsImage(HOME_3D_URL(parents[2].id)).catch(() =>
+        loadCorsImage(ARTWORK_URL(parents[2].id))
+      );
+      ctx.save();
+      ctx.globalAlpha = 0.24;
+      ctx.filter = "blur(10px) saturate(1.8)";
+      ctx.drawImage(thirdImg, Math.round((W - 360) / 2), 34, 360, 360);
+      ctx.restore();
+    } catch {
+      // ignore optional backdrop error
+    }
+  }
+
+  // Ground contact shadow
+  ctx.fillStyle = "rgba(15, 23, 42, 0.36)";
+  ctx.beginPath();
+  ctx.ellipse(W / 2, H - 36, 122, 18, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Draw the HD-enhanced 384x384 creature centered with soft rim glow
+  ctx.save();
+  ctx.shadowColor = pal.glow;
+  ctx.shadowBlur = 18;
+  ctx.drawImage(spriteCanvas, Math.round((W - 376) / 2), 28, 376, 376);
+  ctx.restore();
+
+  // Floating studio energy sparks
   const sparks = [
-    [92, 92, 5], [388, 108, 6], [108, 326, 4], [372, 304, 5], [242, 42, 4],
+    [94, 96, 5], [418, 114, 6], [116, 344, 4], [398, 318, 5], [256, 44, 4],
   ];
   sparks.forEach(([sx, sy, r]) => {
     ctx.fillStyle = pal.glow;
@@ -410,6 +511,7 @@ async function renderRealistic3DFusion(fusion, targetCanvas) {
   });
 
   fusion.thumbDataUrl = targetCanvas.toDataURL("image/png");
+  return true;
 }
 
 /* ---------------- Name & Power Fusion Generator ---------------- */
@@ -460,17 +562,17 @@ function buildFusionPokemon(selected, colorId) {
   const extraName = selected[2] ? capitalize(selected[2].name) : null;
 
   const partText = extraName
-    ? `${headName} Head + ${bodyName} Body + ${extraName} Wings/Aura`
+    ? `${headName} Head + ${bodyName} Body + ${extraName} Aura/Color`
     : `${headName} Head + ${bodyName} Body`;
 
-  const story = `3D Fusion of ${partText} in a ${pal.label} form! Channels ${uniqueTypes.join(" / ").toUpperCase()} power.`;
+  const story = `Upscaled 4× with xBR + Painterly 3D Lighting (${pal.label})! Combines ${uniqueTypes.join(" / ").toUpperCase()} power.`;
 
   return {
     uid: `fusion-${Date.now()}`,
     name,
     colorId,
     palette: pal,
-    parents: selected.map((p) => ({ id: p.id, name: p.name, types: p.types })),
+    parents: selected.map((p) => ({ id: p.id, ifId: p.ifId || p.id, name: p.name, types: p.types })),
     types: uniqueTypes,
     stats,
     move,
@@ -511,12 +613,12 @@ function setActiveSlot(idx) {
   [0, 1, 2].forEach((i) => {
     document.getElementById(`slot-${i}`).classList.toggle("active", i === idx);
   });
-  const labels = ["1. Head & Ears", "2. Body & Limbs", "3. Wings / Tail (Opt.)"];
+  const labels = ["1. Head & Face", "2. Body & Limbs", "3. Aura / Color Boost (Opt.)"];
   document.getElementById("active-slot-label").innerHTML = `Currently filling: <strong>${labels[idx]}</strong>`;
 }
 
 function renderSlots() {
-  const hints = ["Pick Head", "Pick Body", "Pick Wings/Tail"];
+  const hints = ["Pick Head", "Pick Body", "Pick 3rd Power"];
   state.slots.forEach((p, i) => {
     const slotEl = document.getElementById(`slot-${i}`);
     const bodyEl = document.getElementById(`slot-body-${i}`);
@@ -543,7 +645,7 @@ function renderSlots() {
     potStatus.textContent = "Now fill both Head (1) and Body (2) to fuse!";
   } else {
     const names = state.slots.filter(Boolean).map((p) => capitalize(p.name));
-    potStatus.textContent = `Ready to fuse ${names.join(" + ")}!`;
+    potStatus.textContent = `Ready to enhance & fuse ${names.join(" + ")}!`;
   }
 }
 
@@ -592,18 +694,18 @@ function initSlots() {
   renderSlots();
 }
 
-/* ---------------- Fusion Execution & Mode Toggle ---------------- */
+/* ---------------- Fusion Execution & Before/After Toggle ---------------- */
 function setViewMode(mode) {
   state.viewMode = mode;
   const svgHost = document.getElementById("fusion-svg-host");
   const pixelImg = document.getElementById("fusion-pixel-img");
-  const btnBody = document.getElementById("mode-bodypart");
-  const btnPixel = document.getElementById("mode-sprite");
+  const btnHD = document.getElementById("mode-bodypart");
+  const btnRaw = document.getElementById("mode-sprite");
 
-  btnBody.classList.toggle("active", mode === "svg");
-  btnPixel.classList.toggle("active", mode === "pixel");
+  btnHD.classList.toggle("active", mode === "hd");
+  btnRaw.classList.toggle("active", mode === "raw");
 
-  if (mode === "pixel" && state.pixelSpriteUrl) {
+  if (mode === "raw" && state.rawPixelUrl) {
     svgHost.classList.add("hidden");
     pixelImg.classList.remove("hidden");
   } else {
@@ -612,31 +714,13 @@ function setViewMode(mode) {
   }
 }
 
-function checkInfiniteFusionSprite(headId, bodyId, palette) {
-  const btnPixel = document.getElementById("mode-sprite");
-  const pixelImg = document.getElementById("fusion-pixel-img");
-  state.pixelSpriteUrl = null;
-  btnPixel.classList.add("hidden");
-  setViewMode("svg");
-
-  const probe = new Image();
-  const url = IF_SPRITE_URL(headId, bodyId);
-  probe.onload = () => {
-    state.pixelSpriteUrl = url;
-    pixelImg.src = url;
-    pixelImg.style.filter = palette.hueDeg ? `hue-rotate(${palette.hueDeg}deg) saturate(1.25)` : "none";
-    btnPixel.classList.remove("hidden");
-  };
-  probe.src = url;
-}
-
 function initFuseButton() {
   const fuseBtn = document.getElementById("btn-cook");
   const chamberEl = document.getElementById("fusion-pot");
   const potStatus = document.getElementById("pot-status");
 
-  document.getElementById("mode-bodypart").addEventListener("click", () => setViewMode("svg"));
-  document.getElementById("mode-sprite").addEventListener("click", () => setViewMode("pixel"));
+  document.getElementById("mode-bodypart").addEventListener("click", () => setViewMode("hd"));
+  document.getElementById("mode-sprite").addEventListener("click", () => setViewMode("raw"));
 
   fuseBtn.addEventListener("click", async () => {
     if (!state.slots[0] || !state.slots[1] || state.isFusing) return;
@@ -645,7 +729,7 @@ function initFuseButton() {
     state.isFusing = true;
     fuseBtn.disabled = true;
     chamberEl.classList.add("cooking");
-    potStatus.textContent = "Fusing 3D Pokémon body parts & color spectrum... 🧬✨";
+    potStatus.textContent = "Upscaling pixel fusion with xBR 4× & realistic 3D lighting... ✨🧬";
 
     const fusion = buildFusionPokemon(chosen, state.selectedColor);
     state.currentFusion = fusion;
@@ -654,18 +738,18 @@ function initFuseButton() {
     chamberEl.classList.remove("cooking");
     state.isFusing = false;
     fuseBtn.disabled = false;
-    potStatus.textContent = `Success! ${fusion.name} was born!`;
+    potStatus.textContent = `Success! HD Realistic ${fusion.name} is ready!`;
   });
 }
 
 async function renderFusionResult(fusion) {
   document.getElementById("creation-empty").classList.add("hidden");
   document.getElementById("creation-result").classList.remove("hidden");
+  setViewMode("hd");
 
   const parents = fusion.parents || [];
-  const pal = fusion.palette || FUSION_PALETTES[1];
 
-  document.getElementById("fusion-tier").textContent = `✨ ${parents.length}-Part 3D Fusion`;
+  document.getElementById("fusion-tier").textContent = `✨ HD Enhanced ${parents.length}-Mix`;
   document.getElementById("fusion-name-input").value = fusion.name;
   document.getElementById("fusion-parents").textContent = fusion.partText;
   document.getElementById("fusion-types").innerHTML = renderTypeBadges(fusion.types);
@@ -690,13 +774,11 @@ async function renderFusionResult(fusion) {
     )
     .join("");
 
-  checkInfiniteFusionSprite(parents[0].id, parents[1].id, pal);
-
   const canvas = document.getElementById("fusion-canvas");
   try {
-    await renderRealistic3DFusion(fusion, canvas);
+    await renderEnhancedPixelFusion(fusion, canvas);
   } catch (err) {
-    console.error("3D fusion render error:", err);
+    console.error("HD enhancement error:", err);
   }
 }
 
@@ -719,7 +801,7 @@ function initResultActions() {
     ctx.drawImage(canvas, 0, 0);
 
     const a = document.createElement("a");
-    a.download = `${state.currentFusion.name.toLowerCase()}-3d-fusion.png`;
+    a.download = `${state.currentFusion.name.toLowerCase()}-hd-fusion.png`;
     a.href = exportCanvas.toDataURL("image/png");
     a.click();
   });
@@ -781,7 +863,7 @@ function initPicker() {
     e.preventDefault();
     const query = input.value.trim().toLowerCase();
     if (!query) {
-      statusEl.textContent = "Showing 3D Pokémon for fusion.";
+      statusEl.textContent = "Showing popular Pokémon for HD fusion.";
       renderPicker(STARTER_POKEMON);
       return;
     }
@@ -800,6 +882,7 @@ function initPicker() {
       const data = await res.json();
       const mapped = {
         id: data.id,
+        ifId: data.id,
         name: data.name,
         types: data.types.map((t) => t.type.name),
         stats: {
@@ -809,7 +892,7 @@ function initPicker() {
           spd: data.stats[5]?.base_stat ?? 60,
         },
       };
-      statusEl.textContent = `Found ${capitalize(mapped.name)}! Click it to assign it to the active body part.`;
+      statusEl.textContent = `Found ${capitalize(mapped.name)}! Click it to assign it to the active slot.`;
       renderPicker([mapped]);
     } catch {
       statusEl.textContent = `Could not find "${query}". Try another Pokémon name or number (1–1025).`;
@@ -817,7 +900,7 @@ function initPicker() {
     }
   });
 
-  statusEl.textContent = "Tap any 3D Pokémon below to assign it to the active body part.";
+  statusEl.textContent = "Tap any Pokémon below to assign Head, Body, or 3rd Power.";
   renderPicker(STARTER_POKEMON);
 }
 
@@ -826,7 +909,7 @@ function renderVault() {
   document.getElementById("cookbook-count").textContent = String(state.vault.length);
 
   if (state.vault.length === 0) {
-    grid.innerHTML = `<p class="empty-note">No 3D fusions saved yet. Build your first body-part Pokémon above!</p>`;
+    grid.innerHTML = `<p class="empty-note">No HD fusions saved yet. Create your first enhanced Pokémon above!</p>`;
     return;
   }
 
@@ -837,7 +920,7 @@ function renderVault() {
     card.className = "poke-card cookbook-card";
     const thumb = item.thumbDataUrl || HOME_3D_URL(parents[0]?.id || 25);
     card.innerHTML = `
-      <span class="poke-num">${parents.length}-Part 3D</span>
+      <span class="poke-num">${parents.length}-Mix HD</span>
       <img src="${thumb}" alt="${item.name}" onerror="this.src='${FALLBACK_IMG}'" />
       <h3>${item.name}</h3>
       <small class="empty-note">${item.partText}</small>
