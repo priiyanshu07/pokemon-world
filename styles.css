@@ -1624,7 +1624,7 @@ body.dark .encounter-stage {
 
 .fusion-visual {
   position: relative;
-  height: 245px;
+  height: 295px;
   border-radius: 22px;
   background:
     radial-gradient(circle, rgba(255, 214, 10, 0.26), rgba(99, 102, 241, 0.16), transparent 72%),
@@ -1637,8 +1637,8 @@ body.dark .encounter-stage {
 
 .fusion-ring {
   position: absolute;
-  width: 210px;
-  height: 210px;
+  width: 245px;
+  height: 245px;
   border-radius: 50%;
   border: 2px dashed rgba(255, 255, 255, 0.55);
   animation: potSwirl 18s linear infinite;
@@ -1648,17 +1648,18 @@ body.dark .encounter-stage {
 .fusion-svg-host {
   position: relative;
   z-index: 2;
-  width: 245px;
-  height: 228px;
+  width: 290px;
+  height: 270px;
   display: grid;
   place-items: center;
   animation: pikaFloat 3.6s ease-in-out infinite;
 }
 
-.fusion-creature-svg {
+.fusion-canvas {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.24));
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.32));
 }
 
 .fusion-pixel-img {

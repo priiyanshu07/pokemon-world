@@ -115,16 +115,18 @@
 
             <div id="creation-result" class="creation-result hidden">
               <div class="creation-top">
-                <span class="rarity-tag legendary" id="fusion-tier">✨ Body-Part Fusion</span>
+                <span class="rarity-tag legendary" id="fusion-tier">✨ 3D Body-Part Fusion</span>
                 <div class="view-mode-pills">
-                  <button type="button" id="mode-bodypart" class="mode-pill active">🧬 Body-Part Art</button>
+                  <button type="button" id="mode-bodypart" class="mode-pill active">🧬 3D Realistic Fusion</button>
                   <button type="button" id="mode-sprite" class="mode-pill hidden">🎨 Pixel Fusion</button>
                 </div>
               </div>
 
               <div class="fusion-visual" id="fusion-visual">
                 <div class="fusion-ring"></div>
-                <div id="fusion-svg-host" class="fusion-svg-host"></div>
+                <div id="fusion-svg-host" class="fusion-svg-host">
+                  <canvas id="fusion-canvas" width="480" height="440" class="fusion-canvas" aria-label="Realistic 3D fused Pokémon"></canvas>
+                </div>
                 <img id="fusion-pixel-img" class="fusion-pixel-img hidden" alt="Infinite Fusion Sprite" />
               </div>
 

@@ -1,5 +1,5 @@
 const ARTWORK_URL = (id) =>
-  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+  `https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/home/${id}.png`;
 
 const FALLBACK_IMG =
   "data:image/svg+xml;utf8," +
