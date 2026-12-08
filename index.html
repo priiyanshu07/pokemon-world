@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon World — Welcome to pikachu.qd.je</title>
+  <meta name="description" content="A fun interactive Pokémon World fan site with Pikachu Buddy, Wild Pokémon Catching, Pokédex Explorer, Team Builder, and Type Matchup Helper." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="pokeball-icon" aria-hidden="true"></span>
+        <span>Pokémon <strong>World</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#wild-catch">Catch Wild</a>
+        <a href="#pokedex">Pokédex</a>
+        <a href="#team-builder">My Team</a>
+        <a href="#type-helper">Type Guide</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle night mode">
+          <span id="theme-icon">🌙</span>
+          <span class="hide-sm">Night Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Pikachu Buddy -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill-badge">⚡ Live on pikachu.qd.je</span>
+          <h1>Welcome to <span class="highlight">Pokémon World!</span></h1>
+          <p class="lead">
+            Explore tall grass to catch wild Pokémon, browse the interactive Pokédex,
+            build your dream 6-Pokémon party, and hang out with Pikachu!
+          </p>
+          <div class="hero-cta">
+            <a href="#wild-catch" class="btn btn-primary">🌿 Go Catch Pokémon</a>
+            <a href="#pokedex" class="btn btn-secondary">📖 Open Pokédex</a>
+          </div>
+          <div class="trainer-stats" aria-label="Trainer stats">
+            <div class="stat-chip">
+              <span class="stat-label">Caught</span>
+              <strong id="caught-count">0</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Party</span>
+              <strong id="team-count">0 / 6</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Pikachu Friendship</span>
+              <strong id="friendship-score">Lv. 1</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="buddy-card" aria-label="Interactive Pikachu Buddy">
+          <div class="buddy-header">
+            <span class="buddy-tag">⚡ Your Partner</span>
+            <span id="pikachu-mood" class="mood-badge">Happy!</span>
+          </div>
+          <div class="buddy-stage" id="pikachu-stage">
+            <div class="spark-ring" id="spark-ring"></div>
+            <img
+              id="pikachu-img"
+              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+              alt="Pikachu"
+              class="buddy-img"
+            />
+          </div>
+          <p id="pikachu-speech" class="buddy-speech">"Pika-pi! Ready for an adventure today?"</p>
+          <div class="buddy-actions">
+            <button type="button" class="btn btn-yellow" id="btn-pet">💛 Pet Pikachu</button>
+            <button type="button" class="btn btn-berry" id="btn-berry">🫐 Give Berry</button>
+            <button type="button" class="btn btn-zap" id="btn-thunder">⚡ Thunderbolt!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wild Catch Mini-Game -->
+    <section id="wild-catch" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">🎮 Mini-Game</span>
+            <h2>Explore the Tall Grass</h2>
+          </div>
+          <p class="section-sub">Find random wild Pokémon and throw a Poké Ball to add them to your bag!</p>
+        </div>
+
+        <div class="catch-arena">
+          <div class="encounter-stage" id="encounter-stage">
+            <div class="grass-backdrop" aria-hidden="true"></div>
+            <div id="encounter-empty" class="encounter-placeholder">
+              <div class="tall-grass-emoji">🌿🌾🌿</div>
+              <h3>The tall grass is rustling...</h3>
+              <p>Click <strong>Search Tall Grass</strong> to see who jumps out!</p>
+            </div>
+            <div id="encounter-active" class="encounter-active hidden">
+              <span id="wild-rarity" class="rarity-tag">Common</span>
+              <img id="wild-img" src="" alt="Wild Pokémon" class="wild-img" />
+              <div id="thrown-ball" class="thrown-ball hidden" aria-hidden="true"></div>
+              <h3 id="wild-name">Wild Pokémon</h3>
+              <div id="wild-types" class="type-row"></div>
+            </div>
+          </div>
+
+          <div class="catch-controls">
+            <button id="btn-search-grass" type="button" class="btn btn-primary btn-lg">
+              🌿 Search Tall Grass
+            </button>
+
+            <div class="ball-rack" aria-label="Choose a Poké Ball">
+              <button type="button" class="ball-btn" data-ball="pokeball" disabled>
+                <span class="ball-dot ball-red"></span>
+                <span>Poké Ball</span>
+                <small>Standard</small>
+              </button>
+              <button type="button" class="ball-btn" data-ball="greatball" disabled>
+                <span class="ball-dot ball-blue"></span>
+                <span>Great Ball</span>
+                <small>Better odds</small>
+              </button>
+              <button type="button" class="ball-btn" data-ball="ultraball" disabled>
+                <span class="ball-dot ball-gold"></span>
+                <span>Ultra Ball</span>
+                <small>Best odds</small>
+              </button>
+            </div>
+
+            <p id="catch-message" class="catch-message" role="status">
+              Start by searching the tall grass!
+            </p>
+
+            <div class="bag-preview">
+              <div class="bag-header">
+                <h4>🎒 Caught Bag (<span id="bag-total">0</span>)</h4>
+                <button id="btn-clear-bag" type="button" class="btn-link">Reset Bag</button>
+              </div>
+              <div id="caught-bag-list" class="caught-bag-list">
+                <span class="empty-note">No Pokémon caught yet. Go catch your first!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pokédex -->
+    <section id="pokedex" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">📖 Encyclopedia</span>
+            <h2>Interactive Pokédex</h2>
+          </div>
+          <p class="section-sub">Search any Pokémon by name or number (1–1025), or filter by type.</p>
+        </div>
+
+        <div class="pokedex-toolbar">
+          <form id="pokedex-search-form" class="search-box">
+            <input
+              id="pokedex-search-input"
+              type="search"
+              placeholder="Search any Pokémon (e.g. charizard, 150, eevee)..."
+              aria-label="Search Pokémon by name or number"
+            />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+
+          <div id="type-filters" class="type-filters" aria-label="Filter by Pokémon type">
+            <button type="button" class="filter-chip active" data-type="all">All</button>
+            <button type="button" class="filter-chip" data-type="electric">⚡ Electric</button>
+            <button type="button" class="filter-chip" data-type="fire">🔥 Fire</button>
+            <button type="button" class="filter-chip" data-type="water">💧 Water</button>
+            <button type="button" class="filter-chip" data-type="grass">🌿 Grass</button>
+            <button type="button" class="filter-chip" data-type="psychic">🔮 Psychic</button>
+            <button type="button" class="filter-chip" data-type="ghost">👻 Ghost</button>
+            <button type="button" class="filter-chip" data-type="dragon">🐉 Dragon</button>
+          </div>
+        </div>
+
+        <p id="pokedex-status" class="pokedex-status" role="status"></p>
+        <div id="pokedex-grid" class="pokedex-grid"></div>
+      </div>
+    </section>
+
+    <!-- Dream Team Builder -->
+    <section id="team-builder" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">🏆 Party</span>
+            <h2>My Dream Team (6 Slots)</h2>
+          </div>
+          <div class="team-actions-top">
+            <button id="btn-random-team" type="button" class="btn btn-secondary">🎲 Random Team</button>
+            <button id="btn-clear-team" type="button" class="btn btn-ghost">Clear Team</button>
+          </div>
+        </div>
+
+        <div id="team-slots" class="team-slots"></div>
+        <div id="team-summary" class="team-summary"></div>
+      </div>
+    </section>
+
+    <!-- Beginner Type Matchup Helper -->
+    <section id="type-helper" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">⚔️ Battle Guide</span>
+            <h2>Easy Type Matchup Helper</h2>
+          </div>
+          <p class="section-sub">Click any type to see what it beats and what beats it.</p>
+        </div>
+
+        <div class="type-helper-box">
+          <div id="helper-type-buttons" class="helper-type-buttons"></div>
+          <div id="helper-result" class="helper-result"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>⚡ <strong>Pokémon World</strong> · Made for <strong>pikachu.qd.je</strong></p>
+      <p class="footer-note">Unofficial fan site. Pokémon names and artwork belong to Nintendo / Creatures Inc. / GAME FREAK inc.</p>
+    </div>
+  </footer>
+
+  <!-- Pokédex Detail Modal -->
+  <div id="poke-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close details">✕</button>
+      <div class="modal-top">
+        <img id="modal-img" src="" alt="" class="modal-img" />
+        <div>
+          <span id="modal-id" class="modal-id">#025</span>
+          <h3 id="modal-name">Pikachu</h3>
+          <div id="modal-types" class="type-row"></div>
+          <p id="modal-fact" class="modal-fact"></p>
+        </div>
+      </div>
+      <div class="modal-meta">
+        <div><span>Height</span><strong id="modal-height">-</strong></div>
+        <div><span>Weight</span><strong id="modal-weight">-</strong></div>
+        <div><span>Abilities</span><strong id="modal-abilities">-</strong></div>
+      </div>
+      <div id="modal-stats" class="modal-stats"></div>
+      <div class="modal-footer">
+        <button id="modal-add-team" type="button" class="btn btn-primary">➕ Add to My Team</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
